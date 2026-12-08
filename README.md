@@ -1,6 +1,6 @@
 # OpenStorm US v1.0.0
 
-OpenStorm US is an open benchmark of municipal stormwater infrastructure data published online by U.S. cities and counties. It is freely available to local government staff, engineers, researchers and the public.
+OpenStorm US is an open benchmark of municipal stormwater infrastructure data published online for U.S. cities and counties. It is freely available to local government staff, engineers, researchers and the public.
 
 Municipalities maintain GIS inventories of inlets, manholes, pipes, outfalls and detention facilities, but no common standard governs how these data are recorded or shared, limiting comparison across jurisdictions.
 
