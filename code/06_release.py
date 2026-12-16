@@ -11,7 +11,7 @@ harmonized data from each city's live server.
 Output  release/openstorm-us-v<version>/ and release/openstorm-us-v<version>.zip
         release/zenodo_metadata.json
 
-Run:  python code/06_release.py [--final] [--version 1.0.0]
+Run:  python code/06_release.py [--final] [--version 1.0.1]
 """
 
 import argparse
@@ -31,7 +31,7 @@ DRAFT = "**DRAFT: not yet verified by the author. Do not cite.**\n\n"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", action="store_true", help="remove DRAFT stamps (only after the author approves)")
-    ap.add_argument("--version", default="1.0.0")
+    ap.add_argument("--version", default="1.0.1")
     ap.add_argument("--repo-url", default="", help="GitHub repository URL (filled at publish)")
     ap.add_argument("--doi", default="", help="Zenodo DOI reserved for this version (filled at publish)")
     ap.add_argument("--date", default="", help="release date YYYY-MM-DD (filled at publish)")
@@ -42,12 +42,15 @@ def main():
     os.makedirs(os.path.join(out, "schema"), exist_ok=True)
     os.makedirs(os.path.join(out, "docs"), exist_ok=True)
 
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(ROOT, "code", "check_harvest.py")], check=True)  # v1.0.1: files on disk match the inventory
     sel = {r["geoid"] for r in csv.DictReader(open(os.path.join(PROC, "v1_selection.csv"), encoding="utf-8")) if r["in_v1"] == "yes"}
 
     # data files
     copies = {"publishers.csv": "publishers.csv", "census_candidates.csv": "census_catalog_hits.csv", "layer_inventory.csv": "layer_inventory.csv",
               "layer_registry.csv": "layer_registry.csv", "value_maps_v1.csv": "value_maps_v1.csv", "condition_scales.csv": "condition_scales.csv",
-              "scores_reviewed.csv": "scores_v1.csv", "qa_report.txt": "qa_report.txt"}
+              "scores_reviewed.csv": "scores_v1.csv", "qa_report.txt": "qa_report.txt",
+              "sensitivity_v1.csv": "sensitivity_v1.csv", "sensitivity_summary.json": "sensitivity_summary.json"}
     for src, dst in copies.items():
         shutil.copyfile(os.path.join(PROC, src), os.path.join(out, "data", dst))
     # crosswalk for the 50, without sample_values (raw excerpts of the cities' data)
@@ -70,7 +73,10 @@ def main():
     shutil.copyfile(os.path.join(RAW, "PROVENANCE.txt"), os.path.join(out, "data", "PROVENANCE.txt"))
     shutil.copyfile(os.path.join(ROOT, "report", "stats.json"), os.path.join(out, "data", "stats.json"))
     shutil.copyfile(os.path.join(ROOT, "openstorm_qa", "schema", "openstorm_v1.json"), os.path.join(out, "schema", "openstorm_v1.json"))
-    for d in ("CODEBOOK.md", "LIMITATIONS.md", "DECISIONS.md", "SOURCE_TERMS.md", "BUILD_SPEC.md", "GLOSSARY.md"):
+    for d in ("CHANGELOG.md", "LAYER_REVIEW_v1.0.1.csv", "LAYER_ID_RENAMES_v1.0.1.csv"):
+        if os.path.exists(os.path.join(ROOT, "docs", d)):
+            shutil.copyfile(os.path.join(ROOT, "docs", d), os.path.join(out, "docs", d))
+    for d in ("CODEBOOK.md", "LIMITATIONS.md", "DECISIONS.md", "SOURCE_TERMS.md", "BUILD_SPEC.md", "GLOSSARY.md", "SENSITIVITY.md"):
         src = os.path.join(ROOT, "docs", d)
         if os.path.exists(src):
             body = open(src, encoding="utf-8").read()
@@ -96,14 +102,12 @@ def main():
     # The summary is the author's own text (docs/SUMMARY.md, approved by Elorm 2026-10-21). Its numbers are checked against
     # report/stats.json so the words can never drift from the data.
     summary = open(os.path.join(ROOT, "docs", "SUMMARY.md"), encoding="utf-8").read().strip()
-    checks = [(f"census of {census} ", "census count"), (f"(1.9 million features in {stats['n_states']} states)", "features and states"),
-              (f"about {round(100 * min(stats['median_pipe_material'], stats['median_pipe_diameter']))} percent", "material/size share"),
+    checks = [(f"census of {census} ", "census count"), (f"({stats['n_features'] / 1e6:.1f} million features in {stats['n_states']} states)", "features and states"),
+              (f"about {round(50 * (stats['median_pipe_material'] + stats['median_pipe_diameter']))} percent", "material/size share (mean of the two medians)"),
               (f"only {stats['n_pipe_publishers_any_condition']} of the {stats['n_publishers_scored']}", "condition count"),
               (f"only {stats['n_pipe_publishers_any_inspection']} report inspection", "inspection count"),
               (f"the {stats['n_publishers_scored']} most complete", "publishers scored")]
     bad = [label for text, label in checks if text not in summary]
-    if abs(stats["n_features"] / 1e6 - 1.9) > 0.05:
-        bad.append("1.9 million features")
     if bad:
         sys.exit("SUMMARY.md no longer matches the data: " + ", ".join(bad) + ". Update the summary with the author before releasing.")
 
@@ -120,6 +124,10 @@ def main():
     readme = f"""# OpenStorm US v{a.version}
 
 {DRAFT if not a.final else ''}{summary}
+
+## What changed in v1.0.1
+
+v1.0.1 corrects v1.0.0 (DOI 10.5281/zenodo.23608127): layers overwritten during download were recovered, and sanitary-sewer layers, drainage-area polygons and second copies of the same network were excluded after a review of every layer of the 50 scored publishers. Scores of 24 publishers changed. Details: `docs/CHANGELOG.md` and `docs/LAYER_REVIEW_v1.0.1.csv`.
 
 ## Start here
 
@@ -148,8 +156,9 @@ Open the file that answers your question. All tables are CSV and open in Excel.
 | data/value_maps_v1.csv, data/condition_scales.csv | How coded values were read |
 | data/scores_v1.csv | The benchmark scores |
 | data/qa_report.txt, data/stats.json, data/PROVENANCE.txt | Quality checks, every quoted number, every download with its SHA-256 |
+| data/sensitivity_v1.csv, data/sensitivity_summary.json | Connectivity at other snapping distances, named-material share, and how the ranking changes under other weightings (docs/SENSITIVITY.md) |
 | schema/openstorm_v1.json | The common schema |
-| docs/ | Codebook, limitations, decisions, source terms, build spec, glossary |
+| docs/ | Change log, layer review, codebook, limitations, decisions, source terms, build spec, glossary |
 | code/, openstorm_qa/, tests/ | The pipeline and the openstorm-qa package that produced all of the above |
 
 ## How to rebuild
@@ -163,7 +172,7 @@ python3 code/02_fetch_layers.py --workers 4  # re-downloads each city's layers f
 python3 code/04_score.py --reviewed          # scores the 50 publishers with the reviewed crosswalk
 ```
 
-With the downloads logged in data/PROVENANCE.txt, these steps reproduce data/scores_v1.csv exactly (checked 2026-10-22: 1,250 of 1,250 cells identical). Portals change, so a download made later reflects each city's data on that day. To redo the census from scratch, run code/01_census.py and code/03_draft_crosswalks.py first; new publishers then need a reviewed crosswalk.
+With the downloads logged in data/PROVENANCE.txt, these steps reproduce data/scores_v1.csv exactly (checked 2026-12-07: 1,250 of 1,250 cells identical). Portals change, so a download made later reflects each city's data on that day. To redo the census from scratch, run code/01_census.py and code/03_draft_crosswalks.py first; new publishers then need a reviewed crosswalk.
 
 ## Check your own layer
 

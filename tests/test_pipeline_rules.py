@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "code"))
 
-from common import drop_excluded  # noqa: E402
+from common import drop_excluded, layer_base  # noqa: E402
 from openstorm_qa import draft_mapping, load_schema  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("reg", os.path.join(ROOT, "code", "025_layer_registry.py"))
@@ -59,6 +59,35 @@ class TestOutfallSchema(unittest.TestCase):
         s = load_schema()
         rows = draft_mapping([{"name": "MATERIAL"}, {"name": "DIAMETER"}], "outfall", s)
         self.assertEqual({r["source_field"]: r["target_field"] for r in rows}, {"MATERIAL": "material", "DIAMETER": "diameter_in"})
+
+
+class TestV101Fixes(unittest.TestCase):
+    """v1.0.1 (2026-12-07): unique layer file names; sanitary and drainage-area layers excluded."""
+
+    def test_layer_names_are_unique_for_long_urls(self):
+        base = "https://services1.arcgis.com/abcdefghijklmnop/arcgis/rest/services/A_Very_Long_Stormwater_Service_Name_For_Testing/FeatureServer/"
+        names = {layer_base(base + str(i)) for i in range(40)}
+        self.assertEqual(len(names), 40)
+        self.assertTrue(all(len(n) <= 90 for n in names))
+
+    def test_short_urls_keep_their_old_name(self):
+        u = "https://gis.example.gov/arcgis/rest/services/Storm/FeatureServer/3"
+        self.assertEqual(layer_base(u), "gis-example-gov-arcgis-rest-services-storm-featureserver-3")
+
+    def test_sanitary_and_storm_names(self):
+        san = lambda name, svc: bool((reg.SAN_NAME.search(name) and not reg.STORM_NAME.search(name) and not reg.STORM_SVC.search(svc))
+                                     or (reg.SAN_SVC.search(svc) and not reg.STORM_SVC.search(svc) and not reg.STORM_NAME.search(name)))
+        self.assertTrue(san("Sewer Gravity Line", "Public/All_Utilities/"))
+        self.assertTrue(san("Manhole", "Sewer/"))
+        self.assertTrue(san("ssManhole", "Basic_Utilities_Service/"))
+        self.assertFalse(san("SS_Pipes", "Storm_Sewer_Pipes_6_17_24_Update/"))
+        self.assertFalse(san("Storm Sewer Lines", "Storm_Sewer_Lines/"))
+        self.assertFalse(san("Gravity Main", "Stormwater_System/"))
+
+    def test_drainage_areas_are_not_basins(self):
+        for n in ("Drainage Basins", "Storm Sub Basin", "Stormwater Sub Basins"):
+            self.assertTrue(reg.AREA_NAME.search(n), n)
+        self.assertFalse(reg.AREA_NAME.search("Detention Basin"))
 
 
 if __name__ == "__main__":

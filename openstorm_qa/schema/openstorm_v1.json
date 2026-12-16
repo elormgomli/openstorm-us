@@ -468,7 +468,7 @@
     99999
   ],
   "scoring": {
-    "_decision": "Weights and tolerances are PROPOSED. Elorm rules on them.",
+    "_decision": "Weights and tolerances accepted by Elorm on 2026-10-15 (the drafted defaults).",
     "weights": {
       "completeness": 0.25,
       "attribute_coverage": 0.25,

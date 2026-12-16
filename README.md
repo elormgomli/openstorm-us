@@ -1,16 +1,20 @@
-# OpenStorm US v1.0.0
+# OpenStorm US v1.0.1
 
-OpenStorm US is an open benchmark of municipal stormwater infrastructure data published online for U.S. cities and counties. It is freely available to local government staff, engineers, researchers and the public.
+OpenStorm US is an open benchmark of municipal stormwater infrastructure data published online by U.S. cities and counties. It is freely available to local government staff, engineers, researchers and the public.
 
 Municipalities maintain GIS inventories of inlets, manholes, pipes, outfalls and detention facilities, but no common standard governs how these data are recorded or shared, limiting comparison across jurisdictions.
 
-Version 1.0 provides:
+Version 1.0.1 provides:
 
 - a census of 804 U.S. city and county publishers of stormwater GIS data;
 - a common data schema for stormwater assets, with a field-level crosswalk that maps each publisher's attributes to it;
-- quality scores for the 50 most complete publishers (1.9 million features in 24 states), assessing completeness, attribute coverage, network connectivity and positional accuracy.
+- quality scores for the 50 most complete publishers (1.8 million features in 24 states), assessing completeness, attribute coverage, network connectivity and positional accuracy.
 
-The results reveal a clear gap. Pipe material and size are about 91 percent complete, yet only 16 of the 50 publishers report pipe condition and only 5 report inspection dates, the information most needed for asset management.
+The results reveal a clear gap. Pipe material and size are about 90 percent complete, yet only 15 of the 50 publishers report pipe condition and only 5 report inspection dates, the information most needed for asset management.
+
+## What changed in v1.0.1
+
+v1.0.1 corrects v1.0.0 (DOI 10.5281/zenodo.23608127): layers overwritten during download were recovered, and sanitary-sewer layers, drainage-area polygons and second copies of the same network were excluded after a review of every layer of the 50 scored publishers. Scores of 24 publishers changed. Details: `docs/CHANGELOG.md` and `docs/LAYER_REVIEW_v1.0.1.csv`.
 
 ## Start here
 
@@ -39,8 +43,9 @@ Open the file that answers your question. All tables are CSV and open in Excel.
 | data/value_maps_v1.csv, data/condition_scales.csv | How coded values were read |
 | data/scores_v1.csv | The benchmark scores |
 | data/qa_report.txt, data/stats.json, data/PROVENANCE.txt | Quality checks, every quoted number, every download with its SHA-256 |
+| data/sensitivity_v1.csv, data/sensitivity_summary.json | Connectivity at other snapping distances, named-material share, and how the ranking changes under other weightings (docs/SENSITIVITY.md) |
 | schema/openstorm_v1.json | The common schema |
-| docs/ | Codebook, limitations, decisions, source terms, build spec, glossary |
+| docs/ | Change log, layer review, codebook, limitations, decisions, source terms, build spec, glossary |
 | code/, openstorm_qa/, tests/ | The pipeline and the openstorm-qa package that produced all of the above |
 
 ## How to rebuild
@@ -54,7 +59,7 @@ python3 code/02_fetch_layers.py --workers 4  # re-downloads each city's layers f
 python3 code/04_score.py --reviewed          # scores the 50 publishers with the reviewed crosswalk
 ```
 
-With the downloads logged in data/PROVENANCE.txt, these steps reproduce data/scores_v1.csv exactly (checked 2026-10-22: 1,250 of 1,250 cells identical). Portals change, so a download made later reflects each city's data on that day. To redo the census from scratch, run code/01_census.py and code/03_draft_crosswalks.py first; new publishers then need a reviewed crosswalk.
+With the downloads logged in data/PROVENANCE.txt, these steps reproduce data/scores_v1.csv exactly (checked 2026-12-07: 1,250 of 1,250 cells identical). Portals change, so a download made later reflects each city's data on that day. To redo the census from scratch, run code/01_census.py and code/03_draft_crosswalks.py first; new publishers then need a reviewed crosswalk.
 
 ## Check your own layer
 

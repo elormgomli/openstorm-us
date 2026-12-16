@@ -50,3 +50,24 @@
 - Applied to the 50 v1.0 publishers: 17 rows previously accepted as owner (Fitchburg, Novi, Perris, Round Rock) are now CHANGE → custodian; 84 unaccepted suggestions re-targeted to custodian and left unaccepted. Full list: `docs/CUSTODIAN_CHANGES_2026-10-23.csv`. Other publishers' draft crosswalks are corrected at the v1.1 redraft.
 - Scores unchanged (owner and custodian are not scored attributes): re-score gave an identical scores_reviewed.csv and stats.json.
 - Release README gained a "Start here" guide (which file answers which question, how to read a score row and a crosswalk row). crosswalk_v1.csv gained `final_target` and `used_in_scores` columns. Glossary: removed a template sentence.
+
+## 2026-10-23: v1.0.0 published
+
+- Zenodo: https://doi.org/10.5281/zenodo.23608127 (version DOI); concept DOI 10.5281/zenodo.23608126. File openstorm-us-v1.0.0.zip, md5 27c934da808868ff2f98df678e836009 (matches the local build).
+- GitHub: https://github.com/elormgomli/openstorm-us, release tag v1.0.0, identical to the Zenodo package.
+- Practice record on sandbox.zenodo.org (625072) was reviewed before publishing.
+
+## 2026-12-07: v1.0.1 correction
+
+- Found while preparing the preprint: layer file names were cut to 90 characters, so layers of one service could overwrite each other (998 layers across the census; 38 at 10 of the 50). Elorm: "go ahead and fix it". File names made unique (`layer_base`), existing files renamed (`docs/LAYER_ID_RENAMES_v1.0.1.csv`), missing layers downloaded again on 2026-12-07.
+- Recovered layers and the review state: the October crosswalk decisions for existing layers were kept unchanged (checked row by row); the recovered layers' fields were drafted and checked with the same rules as on 2026-10-15. In a duplicate tie the layer already used in v1.0 is kept.
+- Layer review of the 50 (`docs/LAYER_REVIEW_v1.0.1.csv`): Elorm accepted the recommendations ("Go ahead with recommendations", 2026-12-07). Before applying them Claude re-checked each duplicate pair by shared locations and asset IDs; two recommendations were corrected (Round Rock culverts are not copies of its channels; Pueblo's CDOT culverts are separate assets) and Mercer Island's "Sewer Main" was confirmed sanitary (identical to the sanitary layer: asbestos-cement pipe, SS- node IDs). Result: 51 layers excluded at 21 publishers; recorded as `elorm_override` in `layer_registry.csv`.
+- Census rules tightened to match: sanitary names and services, drainage-area polygons, plan layers, fencing, and copies with the same fields and counts within 1 percent. The rules reproduce all 24 non-copy exclusions of the hand review.
+- Summary wording approved by Elorm: "1.8 million features", "about 90 percent", "15 of the 50".
+- Schema scoring note corrected from "PROPOSED" to "accepted 2026-10-15" (content unchanged).
+
+## 2026-12-15: reviewer-readiness checks (requested by Elorm)
+
+- Added sensitivity checks (docs/SENSITIVITY.md). Connectivity at 1 m from the new script equals the published values exactly (validation). Ranking is robust to the connectivity distance (Spearman 0.975 to 0.996) and to dropping positional quality (0.984), less so to strong reweighting; individual mid-table ranks should not be over-read.
+- Independent crosswalk check prepared (review_check/OpenStorm_US_crosswalk_check.docx: 50 used mappings and 20 unmapped fields drawn at random, seed 20261215); results to be reported when returned.
+- 2026-12-15: summary wording kept as "published online by U.S. cities and counties" (Elorm; reverts a GitHub README edit of 2026-12-07 that read "for"). v1.0.1 restores "by" in the README on GitHub as well.

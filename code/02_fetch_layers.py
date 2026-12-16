@@ -29,7 +29,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
-from common import PROC, RAW, Deadline, classify_layer, get_json, load_json, provenance, save_json, slug, today
+from common import PROC, RAW, Deadline, classify_layer, get_json, layer_base, load_json, provenance, save_json, slug, today
 import shutil  # noqa: E402
 
 LOCK = threading.Lock()
@@ -187,13 +187,13 @@ def process_service(row, max_features):
                 if not lt:
                     recs.append(_rec(row, lu, name, "", gtype, "", "", nf, "not storm layer"))
                     continue
-                base = os.path.join(outdir, slug(lu.split("://")[1], 90))
+                base = os.path.join(outdir, layer_base(lu))
                 mpath = base + ".meta.json"
                 if os.path.exists(mpath):
                     m = load_json(mpath)
                     recs.append(_rec(row, lu, name, lt, gtype, m.get("reported_count", ""), m["n_features"], nf, "kept"))
                     continue
-                partdir = os.path.join(STATE, "parts", slug(lu.split("://")[1], 150))
+                partdir = os.path.join(STATE, "parts", layer_base(lu, 150))
                 try:
                     n, reported = fetch_arcgis_layer(lu, meta, max_features, partdir)
                 except Deadline:

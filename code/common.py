@@ -149,6 +149,18 @@ def slug(s, n=60):
     return re.sub(r"[^a-z0-9]+", "-", str(s).lower()).strip("-")[:n] or "x"
 
 
+def layer_base(url, n=90):
+    """File name (without extension) for a downloaded layer. Unique per URL: when the slug of the URL is
+    longer than n characters it is cut and an 8-character hash of the full URL is appended. Before
+    v1.0.1 the slug was only cut, so several layers of one service could share a name and overwrite
+    each other (fixed 2026-12-07)."""
+    import hashlib
+    s = slug(str(url).split("://")[-1], 10 ** 6)
+    if len(s) <= n:
+        return s
+    return s[: n - 9] + "-" + hashlib.sha1(str(url).encode("utf-8")).hexdigest()[:8]
+
+
 # ---------------- classification (rules reviewed by Elorm for v1.0) ----------------
 
 LAYER_KEYWORDS = {

@@ -109,6 +109,18 @@ geoid, source_layer_id, source_field, min, max (ignoring "not rated" codes), n_v
 | largest_component_share | Share of pipes in the largest connected piece | |
 | positional_failures | JSON counts of each positional check failed | |
 
+## data/sensitivity_v1.csv — sensitivity checks (one row per v1.0.1 publisher; added in v1.0.1)
+
+| Column | Meaning |
+|---|---|
+| geoid | Publisher |
+| n_pipes | Pipe features scored |
+| pipe_material_any | Share of pipes with a valid material, OTHER included (equals pipe_material in scores_v1.csv) |
+| pipe_material_named | Share of pipes whose material is one of the schema's named materials (OTHER not counted) |
+| connectivity_0_5m, connectivity_1_0m, connectivity_2_0m, connectivity_5_0m | Connectivity with a snapping distance of 0.5, 1 (published), 2 and 5 m |
+
+`data/sensitivity_summary.json` holds the rank correlations behind `docs/SENSITIVITY.md`.
+
 ## schema/openstorm_v1.json — the common schema
 
 Fields, types, units, allowed values, valid ranges, missing-value codes, and scoring weights and tolerances. Version 1.0.0 (identical in content to the 1.0.0-rc1 the author accepted). The human-readable decisions behind it are in `DECISIONS.md`.

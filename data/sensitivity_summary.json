@@ -1,0 +1,266 @@
+{
+ "schemes": {
+  "equal weights (published)": {
+   "spearman": 1.0,
+   "top10_kept": 10,
+   "median_score": 0.7653
+  },
+  "without positional quality": {
+   "spearman": 0.984,
+   "top10_kept": 8,
+   "median_score": 0.6879
+  },
+  "attribute coverage x2": {
+   "spearman": 0.884,
+   "top10_kept": 9,
+   "median_score": 0.6762
+  },
+  "completeness x2": {
+   "spearman": 0.881,
+   "top10_kept": 7,
+   "median_score": 0.7793
+  },
+  "connectivity x2": {
+   "spearman": 0.94,
+   "top10_kept": 6,
+   "median_score": 0.7933
+  },
+  "attribute coverage only": {
+   "spearman": 0.544,
+   "top10_kept": 5,
+   "median_score": 0.3338
+  }
+ },
+ "connectivity_tolerance": {
+  "0.5 m": {
+   "spearman": 0.975,
+   "median_connectivity": 0.8929
+  },
+  "1.0 m": {
+   "spearman": 1.0,
+   "median_connectivity": 0.9029
+  },
+  "2.0 m": {
+   "spearman": 0.996,
+   "median_connectivity": 0.9061
+  },
+  "5.0 m": {
+   "spearman": 0.979,
+   "median_connectivity": 0.9201
+  }
+ },
+ "random_weights": {
+  "draws": 2000,
+  "spearman_median": 0.753,
+  "spearman_p05": 0.496,
+  "rank_range_p05_p95": {
+   "Sioux Falls city, SD": [
+    1,
+    21
+   ],
+   "San Jose city, CA": [
+    1,
+    21
+   ],
+   "Addison town, TX": [
+    1,
+    35
+   ],
+   "Poway city, CA": [
+    3,
+    14
+   ],
+   "Rancho Cordova city, CA": [
+    2,
+    18
+   ],
+   "Kalispell city, MT": [
+    3,
+    33
+   ],
+   "Spokane city, WA": [
+    6,
+    17
+   ],
+   "Newport News city, VA": [
+    1,
+    33
+   ],
+   "Dublin city, OH": [
+    3,
+    34
+   ],
+   "Rocky Mount city, NC": [
+    6,
+    26
+   ],
+   "Norman city, OK": [
+    2,
+    24
+   ],
+   "Lawrence city, KS": [
+    3,
+    30
+   ],
+   "Novi city, MI": [
+    2,
+    31
+   ],
+   "Tampa city, FL": [
+    2,
+    34
+   ],
+   "Peachtree Corners city, GA": [
+    5,
+    28
+   ],
+   "Topeka city, KS": [
+    10,
+    32
+   ],
+   "Doraville city, GA": [
+    5,
+    41
+   ],
+   "Hendersonville city, NC": [
+    1,
+    42
+   ],
+   "Minot city, ND": [
+    4,
+    36
+   ],
+   "Fitchburg city, MA": [
+    16,
+    28
+   ],
+   "Perris city, CA": [
+    5,
+    39
+   ],
+   "Round Rock city, TX": [
+    5,
+    50
+   ],
+   "Grants Pass city, OR": [
+    5,
+    41
+   ],
+   "Grand Island city, NE": [
+    20,
+    30
+   ],
+   "Waco city, TX": [
+    12,
+    41
+   ],
+   "Hutto city, TX": [
+    3,
+    45
+   ],
+   "Camarillo city, CA": [
+    14,
+    33
+   ],
+   "Alexandria city, VA": [
+    17,
+    33
+   ],
+   "Prior Lake city, MN": [
+    16,
+    44
+   ],
+   "Pflugerville city, TX": [
+    8,
+    45
+   ],
+   "Norwalk city, CT": [
+    14,
+    43
+   ],
+   "Allentown city, PA": [
+    19,
+    41
+   ],
+   "Pueblo city, CO": [
+    12,
+    42
+   ],
+   "Coos Bay city, OR": [
+    10,
+    48
+   ],
+   "Ottawa County, MI": [
+    4,
+    49
+   ],
+   "Utica city, NY": [
+    12,
+    49
+   ],
+   "Treasure Island city, FL": [
+    32,
+    41
+   ],
+   "Tyler city, TX": [
+    30,
+    43
+   ],
+   "Fuquay-Varina town, NC": [
+    5,
+    49
+   ],
+   "Napa city, CA": [
+    9,
+    47
+   ],
+   "Grand Prairie city, TX": [
+    7,
+    50
+   ],
+   "King George County, VA": [
+    30,
+    46
+   ],
+   "Kinston city, NC": [
+    31,
+    46
+   ],
+   "Mercer Island city, WA": [
+    25,
+    46
+   ],
+   "Manatee County, FL": [
+    10,
+    47
+   ],
+   "La Mesa city, CA": [
+    36,
+    45
+   ],
+   "Pontiac city, MI": [
+    13,
+    50
+   ],
+   "King County, WA": [
+    25,
+    50
+   ],
+   "Charleston County, SC": [
+    30,
+    50
+   ],
+   "Spring Hill city, TN": [
+    44,
+    50
+   ]
+  },
+  "median_rank_span": 28.5
+ },
+ "material": {
+  "median_any": 0.9128,
+  "median_named": 0.8451,
+  "n_named_ge_90": 17,
+  "n_any_ge_90": 27
+ }
+}

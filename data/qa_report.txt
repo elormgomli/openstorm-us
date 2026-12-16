@@ -1,15 +1,16 @@
-OpenStorm US QA report (reviewed), 2026-10-24
+OpenStorm US QA report (reviewed), 2026-12-08
 ============================================================
 
 Layer inventory (step 2):
   not storm layer: 3928
-  kept: 3125
-  error: 141
-  empty: 48
-  layers where fewer features were saved than the service reports: 2
+  kept: 3023
+  error: 188
+  empty: 103
+  layers where fewer features were saved than the service reports: 3
     P4835000 Stormdrain Gravity Mains: 250000 of 299718
+    C16001 Ada Contours 2000: 250000 of 838389
     C17097 SMCStormSewerLines: 250000 of 264475
-  first errors (141 total):
+  first errors (188 total):
     C08013 https://amsagsprod1-bouldercounty.msappproxy.net/server/rest/services/PW/genCulverts/FeatureServer: service error 404: Service PW/genCulverts/MapServer not found  (https://amsagsprod1-bouldercounty.msappproxy.net/server/
     C49035 https://apps.saltlakecounty.gov/slcogis/rest/services/Engineering/FloodControl/MapServer/33: service error 404: Layer not found (https://apps.saltlakecounty.gov/slcogis/rest/services/Engineering/FloodControl/MapSe
     P5347245 https://arcgis.cityofml.com/server/rest/services/Stormwater/Stormwater_Network/FeatureServer: service error 499: Token Required (https://arcgis.cityofml.com/server/rest/services/Stormwater/Stormwater_Network/Featur
@@ -29,46 +30,46 @@ Layer inventory (step 2):
 Stats:
 {
   "mode": "reviewed",
-  "date": "2026-10-24",
+  "date": "2026-12-08",
   "n_publishers_scored": 50,
   "n_layers": {
-    "pipe": 156,
-    "inlet": 56,
-    "outfall": 41,
-    "manhole": 54,
-    "detention_basin": 33
+    "pipe": 150,
+    "inlet": 54,
+    "outfall": 46,
+    "manhole": 49,
+    "detention_basin": 26
   },
-  "n_features": 1926458,
+  "n_features": 1806330,
   "publishers_without_crosswalk": [],
   "by_class": {
     "city": 45,
     "county": 5
   },
   "n_states": 24,
-  "median_overall": 0.768,
+  "median_overall": 0.7653,
   "n_with_overall": 50,
   "median_completeness": 0.8154,
   "n_with_completeness": 50,
-  "median_attribute_coverage": 0.3458,
+  "median_attribute_coverage": 0.3338,
   "n_with_attribute_coverage": 50,
-  "median_connectivity": 0.9224,
+  "median_connectivity": 0.9029,
   "n_with_connectivity": 50,
   "median_positional": 0.9993,
   "n_with_positional": 50,
-  "median_pipe_material": 0.9122,
+  "median_pipe_material": 0.9128,
   "n_with_pipe_material": 50,
-  "median_pipe_diameter": 0.9083,
+  "median_pipe_diameter": 0.893,
   "n_with_pipe_diameter": 50,
-  "median_pipe_install_year": 0.29,
+  "median_pipe_install_year": 0.1771,
   "n_with_pipe_install_year": 50,
   "median_pipe_condition": 0.0,
   "n_with_pipe_condition": 50,
   "median_pipe_inspection": 0.0,
   "n_with_pipe_inspection": 50,
   "n_publishers_with_pipes": 50,
-  "n_pipe_publishers_any_condition": 16,
+  "n_pipe_publishers_any_condition": 15,
   "n_pipe_publishers_any_inspection": 5,
-  "n_pipe_publishers_any_install_year": 39
+  "n_pipe_publishers_any_install_year": 38
 }
 
 Range checks (every score must be within 0 to 1):
@@ -77,12 +78,12 @@ Range checks (every score must be within 0 to 1):
 Spot checks for Elorm (compare to the publisher's portal by hand):
   #1 Sioux Falls city, SD (P4659020): overall 0.829, pipes 37319, pipe material coverage 0.8658, connectivity 0.8789
   #2 San Jose city, CA (P0668000): overall 0.8209, pipes 70857, pipe material coverage 0.9932, connectivity 0.9409
-  #3 Poway city, CA (P0658520): overall 0.8169, pipes 4109, pipe material coverage 0.9535, connectivity 0.918
-  #48 Pontiac city, MI (P2665440): overall 0.7062, pipes 13679, pipe material coverage 0.0, connectivity 0.9885
-  #49 King County, WA (C53033): overall 0.6692, pipes 123855, pipe material coverage 0.9202, connectivity 0.5153
-  #50 Charleston County, SC (C45019): overall 0.6596, pipes 213, pipe material coverage 0.9484, connectivity 0.6659
-  #18 Tyler city, TX (P4874144): overall 0.7785, pipes 17197, pipe material coverage 0.5601, connectivity 0.9795
-  #20 Addison town, TX (P4801240): overall 0.7754, pipes 3931, pipe material coverage 0.9969, connectivity 0.7416
-  #19 Rocky Mount city, NC (P3757500): overall 0.7781, pipes 19977, pipe material coverage 0.7515, connectivity 0.9434
-  #7 Kalispell city, MT (P3040075): overall 0.8029, pipes 404, pipe material coverage 1.0, connectivity 0.9381
-  #11 Waco city, TX (P4876000): overall 0.7917, pipes 18072, pipe material coverage 0.9845, connectivity 0.7734
+  #3 Addison town, TX (P4801240): overall 0.8174, pipes 5168, pipe material coverage 0.9959, connectivity 0.8114
+  #48 King County, WA (C53033): overall 0.6694, pipes 122841, pipe material coverage 0.9278, connectivity 0.513
+  #49 Charleston County, SC (C45019): overall 0.6596, pipes 213, pipe material coverage 0.9484, connectivity 0.6659
+  #50 Spring Hill city, TN (P4770580): overall 0.6535, pipes 6334, pipe material coverage 0.8595, connectivity 0.6995
+  #18 Hendersonville city, NC (P3730720): overall 0.7795, pipes 193, pipe material coverage 0.9793, connectivity 0.9948
+  #20 Fitchburg city, MA (P2523875): overall 0.7732, pipes 7793, pipe material coverage 0.5663, connectivity 0.8997
+  #19 Minot city, ND (P3853380): overall 0.7776, pipes 8378, pipe material coverage 0.8939, connectivity 0.9143
+  #7 Spokane city, WA (P5367000): overall 0.8059, pipes 24471, pipe material coverage 0.9061, connectivity 0.9382
+  #11 Norman city, OK (P4052500): overall 0.7954, pipes 39422, pipe material coverage 0.914, connectivity 0.9952
