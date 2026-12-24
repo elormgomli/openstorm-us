@@ -1,2 +1,2 @@
-geoid,source_layer_id,source_field,min,max,n_values,elorm_rule
-P4863500,layers/P4863500/maps-roundrocktexas-gov-arcgis-rest-services-stormwater-storm-multi-mapserver-6.geojson.gz,CONDITION_CITYWORKS,-3.0,6.0,7,
+geoid,source_layer_id,source_field,min,max,n_values,decision
+P4863500,layers/P4863500/maps-roundrocktexas-gov-arcgis-rest-services-stormwater-storm-multi-mapserver-6.geojson.gz,CONDITION_CITYWORKS,-3.0,6.0,7,"stays unscored: the direction of the -3 to 6 scale is not documented (Elorm, 2026-10-19, accepted recommendation)"
