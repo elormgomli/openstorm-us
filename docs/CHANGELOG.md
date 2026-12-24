@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.0.2 (documentation correction, December 2026)
+
+No field mapping, rule or score changed. Every file in `data/` is identical to v1.0.1 except `condition_scales.csv` (below). v1.0.2 corrects how the human checks are described, so that the documents state exactly what the author checked by hand and what was checked automatically or recommended by Claude.
+
+- The October hand check compared 13 records with the publishers' live records (12 matched), not 15 (`docs/DECISIONS.md`).
+- The v1.0.1 layer review: layers were inspected and flagged by Claude, and the author accepted the recommendations (LIMITATIONS 14).
+- The automated data check refuses 70 mappings in the v1.0.1 crosswalk, not 78 (LIMITATIONS 15).
+- README: the AI-assistance note no longer says every mapping was checked by the author.
+- `data/condition_scales.csv`: the author's 19 October ruling on Round Rock TX (-3 to 6 scale stays unscored) is now written in the file; the column, blank in v1.0.0 and v1.0.1, is renamed from `elorm_rule` to `decision`. The field was already unscored, so no score changes.
+- Added to the release: `docs/AUTO_CHECK_FLAGS.csv`, `docs/DATA_PATTERN_MAPPINGS.csv`, `docs/DATA_PATTERN_MAPPINGS_reviewed_2026-10-20.csv` (raw sample values removed) and `docs/VERIFY_CHECKLIST.md` (as completed on 20 October 2026).
+
 ## v1.0.1 (correction release, December 2026)
 
 v1.0.1 corrects two problems found in v1.0.0 while the data were being prepared for a preprint. Every number in the summary was recomputed. Users of v1.0.0 should use v1.0.1.

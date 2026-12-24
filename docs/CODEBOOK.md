@@ -89,7 +89,7 @@ Only rows with reviewer_decision ACCEPT or CHANGE are used in the v1.0 scores; `
 
 ## data/condition_scales.csv — condition fields whose scale could not be read
 
-geoid, source_layer_id, source_field, min, max (ignoring "not rated" codes), n_values, elorm_rule. In v1.0 one field remains (Round Rock TX, -3 to 6); it scores as no usable condition.
+geoid, source_layer_id, source_field, min, max (ignoring "not rated" codes), n_values, decision (the author's ruling; column named `elorm_rule` and left blank in v1.0.0 and v1.0.1). In v1.0 one field remains (Round Rock TX, -3 to 6); it scores as no usable condition.
 
 ## data/scores_v1.csv — the benchmark (one row per v1.0 publisher)
 

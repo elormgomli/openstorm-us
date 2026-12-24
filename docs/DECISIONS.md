@@ -25,7 +25,7 @@
 | 2026-10-20 | Open conveyances (layers named as swales, bioswales, channels, open drains, canals, flumes or ditches) count as storm infrastructure, but pipe diameter does not apply to them: diameter is left out of their score (no credit, no penalty) and no width field is used as diameter. Judged by the layer's own name, not the service name. 19 layers among the 50. Found by Elorm's Part 3 check (King County swale width 20 ft scored as a 240 in pipe). | Elorm | `code/common.py` (is_open_conveyance), `code/04_score.py`, `openstorm_qa/score.py` (not_applicable), `code/035_apply_review_defaults.py` |
 | 2026-10-20 | Data-pattern review: 27 of 29 kept; struck King County WA `Width` → diameter (swale widths) and Fuquay-Varina NC manhole `description` → material (general description field). | Elorm | `data/processed/crosswalk/C53033.csv`, `P3725300.csv` (REJECT rows), `docs/DATA_PATTERN_MAPPINGS_reviewed_2026-10-20.csv` |
 | 2026-10-20 | For diameter, a height/rise field is preferred when it is filled at least 90% as often as the width field (schema: diameter = rise for non-round pipe). Where a city fills height only for its non-round pipes (Dublin OH, Norwalk CT), width is kept; see LIMITATIONS. | Claude (rule), within the schema definition | `code/035_apply_review_defaults.py` |
-| 2026-10-20 | Verification: Part 2 (sources and terms) checked; Part 3 (15 records by hand) all match except the King County swale, which led to the open-conveyance rule; Part 4 (30 randomly sampled field mappings) all judged right. | Elorm | `docs/VERIFY_CHECKLIST.md` |
+| 2026-10-20 | Verification: Part 2 (sources and terms) checked; Part 3: 13 records compared by hand with the live records, 12 match and the King County swale does not, which led to the open-conveyance rule (of the 15 checklist items, Pontiac had no record to check and the King County layer-count item was left blank; count corrected 2026-12-24, first logged as "15 records"); Part 4 (30 randomly sampled field mappings) all judged right. | Elorm | `docs/VERIFY_CHECKLIST.md` |
 | 2026-10-20 | Reproducibility re-checked on the final numbers: all statistics and all 1,250 score cells match. | Claude (at Elorm's request) | `docs/REBUILD_2026-10-20.txt` |
 | 2026-10-21 | Project summary (README and Zenodo description): the author's professional 154-word version, in `docs/SUMMARY.md`. The release build checks its numbers against `report/stats.json` and stops if they ever disagree. | Elorm | `docs/SUMMARY.md`, `README.md`, `code/06_release.py` |
 
@@ -71,3 +71,23 @@
 - Added sensitivity checks (docs/SENSITIVITY.md). Connectivity at 1 m from the new script equals the published values exactly (validation). Ranking is robust to the connectivity distance (Spearman 0.975 to 0.996) and to dropping positional quality (0.984), less so to strong reweighting; individual mid-table ranks should not be over-read.
 - Independent crosswalk check prepared (review_check/OpenStorm_US_crosswalk_check.docx: 50 used mappings and 20 unmapped fields drawn at random, seed 20261215); results to be reported when returned.
 - 2026-12-15: summary wording kept as "published online by U.S. cities and counties" (Elorm; reverts a GitHub README edit of 2026-12-07 that read "for"). v1.0.1 restores "by" in the README on GitHub as well.
+
+## 2026-12-16: v1.0.1 published
+
+- Zenodo blocked automated uploads from Claude's network ("unusual traffic"), so Elorm created the new version in her browser, reserved DOI 10.5281/zenodo.25279083 and uploaded the package Claude built with it (md5 fa49b71b30ff49502ab3822ccbe2dd35, checked on the draft page). Published 2026-12-16; all-versions DOI 10.5281/zenodo.23608126.
+- GitHub: v1.0.1 pushed on top of Elorm's README edit of 2026-12-07 (commit 5748e5c, tag v1.0.1, release marked latest). The README again reads "published online by".
+- Both DOIs resolve through doi.org (checked 2026-12-16).
+
+## 2026-12-24: v1.0.2 documentation corrections
+
+A recheck of how the human checks are described, made while the author was writing the preprint, found four statements that overstated them. No data, mapping, rule or score changed.
+
+- The 20 October hand check covered 13 records, not 15 (above).
+- The v1.0.1 layer review of the 50 publishers: the layers were inspected and flagged by Claude, and the author accepted the recommendations on 7 December 2026 (`docs/LAYER_REVIEW_v1.0.1.csv`: 51 DROP and 24 KEEP marked "accepted recommendations"). LIMITATIONS 14 had said every layer "was reviewed by the author".
+- The automated data check refuses 70 mappings in the v1.0.1 crosswalk (and accepts 13 with a warning); LIMITATIONS 15 had said 78. In October the check refused 64.
+- README: "every crosswalk mapping is made and checked by the author" replaced; the mappings were drafted by code, checked automatically, accepted by the author in bulk and checked by hand on a sample.
+- The files those statements point to (`AUTO_CHECK_FLAGS.csv`, `DATA_PATTERN_MAPPINGS.csv` and its 20 October review, `VERIFY_CHECKLIST.md`) are now in the release, without the raw sample values.
+
+- `condition_scales.csv`: the 19 October Round Rock ruling (row above) is written into the file, whose `elorm_rule` column had been left blank; the column is renamed `decision`, and re-runs keep it (`code/035_apply_review_defaults.py`).
+
+Decided by: Elorm ("generate the final corrections to be the V1.0.2" and "first option", 2026-12-24); found and written by Claude.
