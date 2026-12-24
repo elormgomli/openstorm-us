@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use OpenStorm US, please cite it as below."
 title: "OpenStorm US: an open benchmark and schema crosswalk of municipal stormwater infrastructure data"
-version: 1.0.1
-date-released: "2026-12-16"
+version: 1.0.2
+date-released: "2026-12-24"
 license: CC-BY-4.0
-doi: "10.5281/zenodo.25279083"
+doi: "10.5281/zenodo.25606738"
 repository-code: "https://github.com/elormgomli/openstorm-us"
 authors:
   - family-names: "Gomli"

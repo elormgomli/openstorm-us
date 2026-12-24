@@ -1,16 +1,20 @@
-# OpenStorm US v1.0.1
+# OpenStorm US v1.0.2
 
 OpenStorm US is an open benchmark of municipal stormwater infrastructure data published online by U.S. cities and counties. It is freely available to local government staff, engineers, researchers and the public.
 
 Municipalities maintain GIS inventories of inlets, manholes, pipes, outfalls and detention facilities, but no common standard governs how these data are recorded or shared, limiting comparison across jurisdictions.
 
-Version 1.0.1 provides:
+Version 1.0.2 provides:
 
 - a census of 804 U.S. city and county publishers of stormwater GIS data;
 - a common data schema for stormwater assets, with a field-level crosswalk that maps each publisher's attributes to it;
 - quality scores for the 50 most complete publishers (1.8 million features in 24 states), assessing completeness, attribute coverage, network connectivity and positional accuracy.
 
 The results reveal a clear gap. Pipe material and size are about 90 percent complete, yet only 15 of the 50 publishers report pipe condition and only 5 report inspection dates, the information most needed for asset management.
+
+## What changed in v1.0.2
+
+v1.0.2 changes no scores. It writes the author's Round Rock ruling into `data/condition_scales.csv` (column renamed `decision`) and corrects how the checks are described: the October hand check covered 13 records (not 15), the v1.0.1 layer review was Claude's recommendations accepted by the author, and the automated check refuses 70 mappings (not 78). The check records are now included in `docs/`. Details: `docs/CHANGELOG.md`.
 
 ## What changed in v1.0.1
 
