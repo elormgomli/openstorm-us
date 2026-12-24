@@ -11,7 +11,7 @@ harmonized data from each city's live server.
 Output  release/openstorm-us-v<version>/ and release/openstorm-us-v<version>.zip
         release/zenodo_metadata.json
 
-Run:  python code/06_release.py [--final] [--version 1.0.1]
+Run:  python code/06_release.py [--final] [--version 1.0.2]
 """
 
 import argparse
@@ -31,7 +31,7 @@ DRAFT = "**DRAFT: not yet verified by the author. Do not cite.**\n\n"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", action="store_true", help="remove DRAFT stamps (only after the author approves)")
-    ap.add_argument("--version", default="1.0.1")
+    ap.add_argument("--version", default="1.0.2")
     ap.add_argument("--repo-url", default="", help="GitHub repository URL (filled at publish)")
     ap.add_argument("--doi", default="", help="Zenodo DOI reserved for this version (filled at publish)")
     ap.add_argument("--date", default="", help="release date YYYY-MM-DD (filled at publish)")
@@ -76,6 +76,22 @@ def main():
     for d in ("CHANGELOG.md", "LAYER_REVIEW_v1.0.1.csv", "LAYER_ID_RENAMES_v1.0.1.csv"):
         if os.path.exists(os.path.join(ROOT, "docs", d)):
             shutil.copyfile(os.path.join(ROOT, "docs", d), os.path.join(out, "docs", d))
+    # v1.0.2: the records of the automated and by-hand checks that LIMITATIONS 15 points to. sample_values (raw excerpts of
+    # the cities' data) are dropped, as in the crosswalk.
+    for d in ("AUTO_CHECK_FLAGS.csv", "DATA_PATTERN_MAPPINGS.csv", "DATA_PATTERN_MAPPINGS_reviewed_2026-10-20.csv"):
+        with open(os.path.join(ROOT, "docs", d), newline="", encoding="utf-8") as f:
+            rr = list(csv.DictReader(f))
+        for r in rr:
+            r.pop("sample_values", None)
+        with open(os.path.join(out, "docs", d), "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(rr[0]))
+            w.writeheader()
+            w.writerows(rr)
+    vc = open(os.path.join(ROOT, "docs", "VERIFY_CHECKLIST.md"), encoding="utf-8").read()
+    open(os.path.join(out, "docs", "VERIFY_CHECKLIST.md"), "w", encoding="utf-8").write(
+        "> The author's verification checklist for v1.0.0, as completed on 20 October 2026. Counts in it are as of that date; "
+        "current counts are in `LIMITATIONS.md`. Part 3 compared 13 records with the live records (12 matched); "
+        "the Pontiac item had no record to check and the King County layer-count item was left blank.\n\n" + vc)
     for d in ("CODEBOOK.md", "LIMITATIONS.md", "DECISIONS.md", "SOURCE_TERMS.md", "BUILD_SPEC.md", "GLOSSARY.md", "SENSITIVITY.md"):
         src = os.path.join(ROOT, "docs", d)
         if os.path.exists(src):
@@ -124,6 +140,10 @@ def main():
     readme = f"""# OpenStorm US v{a.version}
 
 {DRAFT if not a.final else ''}{summary}
+
+## What changed in v1.0.2
+
+v1.0.2 changes no scores. It writes the author's Round Rock ruling into `data/condition_scales.csv` (column renamed `decision`) and corrects how the checks are described: the October hand check covered 13 records (not 15), the v1.0.1 layer review was Claude's recommendations accepted by the author, and the automated check refuses 70 mappings (not 78). The check records are now included in `docs/`. Details: `docs/CHANGELOG.md`.
 
 ## What changed in v1.0.1
 

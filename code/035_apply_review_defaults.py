@@ -266,7 +266,7 @@ def process(geoid, schema, used):
                     vlog.append(dict(lg, geoid=geoid, source_layer_id=lid, source_field=r["source_field"], target_field=r["target_field"]))
                 if sc:
                     scales.append({"geoid": geoid, "source_layer_id": lid, "source_field": r["source_field"], "min": sc[0], "max": sc[1],
-                                   "n_values": len(counts), "elorm_rule": ""})
+                                   "n_values": len(counts), "decision": ""})
             elif domains.get(r["source_field"]) and r["target_field"] in NUMERIC_TARGETS:
                 vmap = {k: d for k, d in domains[r["source_field"]].items()}
             nonmiss, valid, problem = check_row(r, feats, schema, vmap)
@@ -354,7 +354,14 @@ def main():
            ["geoid", "source_layer_id", "layer_type", "source_field", "target_field", "reason", "sample_values", "elorm_decision", "elorm_note"])
     _write(os.path.join(PROC, "value_maps_v1.csv"), vlog,
            ["geoid", "source_layer_id", "source_field", "target_field", "raw_value", "count", "decoded", "mapped_to", "rule"])
-    _write(os.path.join(PROC, "condition_scales.csv"), scales, ["geoid", "source_layer_id", "source_field", "min", "max", "n_values", "elorm_rule"])
+    # keep the author's recorded decisions on re-runs (v1.0.2: the column was blank in v1.0.1 although the ruling existed)
+    old = os.path.join(PROC, "condition_scales.csv")
+    if os.path.exists(old):
+        prev = {(r["geoid"], r["source_layer_id"], r["source_field"]): (r.get("decision") or r.get("elorm_rule") or "")
+                for r in csv.DictReader(open(old, encoding="utf-8"))}
+        for s in scales:
+            s["decision"] = prev.get((s["geoid"], s["source_layer_id"], s["source_field"]), "")
+    _write(os.path.join(PROC, "condition_scales.csv"), scales, ["geoid", "source_layer_id", "source_field", "min", "max", "n_values", "decision"])
     acc = sum(1 for g in sel for r in read_crosswalk(os.path.join(PROC, "crosswalk", f"{g}.csv")) if r.get("reviewer_decision") == "ACCEPT")
     print(f"v1 publishers: {len(sel)}  |  mappings accepted: {acc}  |  flagged by data check: {len(flags)}  |  "
           f"coded values mapped: {sum(1 for v in vlog if v['mapped_to'])} of {len(vlog)}  |  unreadable condition scales: {len(scales)}  |  "
